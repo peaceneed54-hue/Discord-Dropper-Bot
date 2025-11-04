@@ -1,16 +1,25 @@
 {
-  "name": "workspace",
+  "name": "pterodactyl-discord-bot",
   "version": "1.0.0",
+  "description": "Discord bot for managing Pterodactyl panel with user/server management and plan presets",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "discord",
+    "bot",
+    "pterodactyl",
+    "panel",
+    "management"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
+    "axios": "^1.13.1",
     "discord.js": "^14.22.1",
-    "dotenv": "^17.2.2"
+    "dotenv": "^17.2.2",
+    "quick.db": "^9.1.7"
   }
 }
