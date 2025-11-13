@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notxie Node - Minecraft Hosting Reimagined | ₹25/GB RAM</title>
+    <meta name="description" content="Premium Minecraft server hosting with AI-powered support. ₹25/GB RAM, 100% dedicated CPU, instant setup in 15 seconds.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6C5CE7',
+                        accent: '#00D9FF',
+                        void: '#0F0F1A',
+                        secondary: '#B0B0C0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0F0F1A;
+            color: #FFFFFF;
+        }
+        
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .glow-button {
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.8), 0 0 60px rgba(0, 217, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: rgba(108, 92, 231, 0.8);
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .slider-glow::-webkit-slider-thumb {
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.8);
+        }
+        
+        .chat-message {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .typing-indicator span {
+            animation: blink 1.4s infinite;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes blink {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6C5CE7 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(108, 92, 231, 0.8), 0 0 60px rgba(0, 217, 255, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <canvas id="particles-canvas"></canvas>
+    
+    <div class="relative z-10">
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full bg-void/80 backdrop-blur-lg border-b border-primary/20 z-50">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                            <span class="text-2xl font-bold">N</span>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">Notxie Node</span>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#features" class="text-secondary hover:text-white transition">Features</a>
+                        <a href="#pricing" class="text-secondary hover:text-white transition">Pricing</a>
+                        <a href="#testimonials" class="text-secondary hover:text-white transition">Reviews</a>
+                        <a href="https://panel.notxienode.in" class="text-secondary hover:text-white transition">Login</a>
+                        <a href="#pricing" class="px-6 py-2 bg-primary hover:bg-primary/80 rounded-lg font-semibold transition">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center pt-20 px-6">
+            <div class="container mx-auto text-center">
+                <div class="mb-6">
+                    <span class="px-4 py-2 bg-primary/20 border border-primary/40 rounded-full text-sm font-semibold text-accent">
+                        🚀 AI-Powered Minecraft Hosting
+                    </span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+                    <span class="gradient-text">Notxie Node</span>
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                    Minecraft Hosting, Reimagined.
+                </h2>
+                <p class="text-xl md:text-2xl text-secondary mb-8 max-w-3xl mx-auto">
+                    ₹25/GB RAM • 100% CPU Core • AI-Powered Support
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#pricing" class="px-8 py-4 bg-primary text-white rounded-lg font-bold text-lg glow-button">
+                        Launch Server Now
+                    </a>
+                    <a href="#features" class="px-8 py-4 bg-transparent border-2 border-primary text-white rounded-lg font-bold text-lg hover:bg-primary/10 transition">
+                        Explore Features
+                    </a>
+                </div>
+                <div class="mt-12 flex flex-wrap justify-center gap-8 text-sm text-secondary">
+                    <div class="flex items-center gap-2">
+                        <span class="text-accent text-2xl">⚡</span>
+                        <span>15s Setup</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-accent text-2xl">🛡️</span>
+                        <span>DDoS Protected</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-accent text-2xl">🤖</span>
+                        <span>AI Optimizer</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-accent text-2xl">💰</span>
+                        <span>30-Day Refund</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 px-6">
+            <div class="container mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        Why <span class="gradient-text">Notxie Node</span>?
+                    </h2>
+                    <p class="text-xl text-secondary">Enterprise features at unbeatable prices</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h3 class="text-2xl font-bold mb-3">Instant Setup</h3>
+                        <p class="text-secondary">Server live in <span class="text-accent font-semibold">&lt;15 seconds</span>. No waiting, no hassle. Deploy and play instantly.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">🛡️</div>
+                        <h3 class="text-2xl font-bold mb-3">DDoS Protected</h3>
+                        <p class="text-secondary"><span class="text-accent font-semibold">480 Gbps</span> always-on mitigation. Your server stays online, no matter what.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h3 class="text-2xl font-bold mb-3">AI Optimizer</h3>
+                        <p class="text-secondary">Auto-tunes JVM, TPS, and chunk loading for <span class="text-accent font-semibold">maximum performance</span>.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">📁</div>
+                        <h3 class="text-2xl font-bold mb-3">Full FTP + Web Panel</h3>
+                        <p class="text-secondary">Drag & drop mods/plugins. Complete control with our intuitive panel.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">☁️</div>
+                        <h3 class="text-2xl font-bold mb-3">Free Subdomain</h3>
+                        <p class="text-secondary">Get <span class="text-accent font-semibold">yours.notxienode.in</span> free with every server.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="feature-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">📦</div>
+                        <h3 class="text-2xl font-bold mb-3">1-Click Modpacks</h3>
+                        <p class="text-secondary">CurseForge & Modrinth API integration. Install any modpack instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Calculator Section -->
+        <section id="pricing" class="py-20 px-6" x-data="pricingCalculator()">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="gradient-text">Real-Time</span> Price Calculator
+                    </h2>
+                    <p class="text-xl text-secondary">Customize your perfect server configuration</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-primary/10 to-accent/5 border border-primary/30 rounded-3xl p-8 md:p-12">
+                    <!-- RAM Slider -->
+                    <div class="mb-10">
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="text-xl font-semibold">RAM</label>
+                            <span class="text-2xl font-bold text-accent" x-text="ram + ' GB'"></span>
+                        </div>
+                        <input type="range" min="1" max="64" x-model="ram" 
+                               class="w-full h-3 bg-void/50 rounded-lg appearance-none cursor-pointer slider-glow"
+                               style="accent-color: #6C5CE7;">
+                        <div class="flex justify-between text-sm text-secondary mt-2">
+                            <span>1 GB</span>
+                            <span>64 GB</span>
+                        </div>
+                        <div class="mt-3 text-sm text-secondary">
+                            <span x-show="ram <= 4">💡 Perfect for Vanilla Survival (1.21)</span>
+                            <span x-show="ram > 4 && ram <= 8">💡 Great for Modded + 10 players</span>
+                            <span x-show="ram > 8">💡 Ideal for Public SMP / Minigames</span>
+                        </div>
+                    </div>
+
+                    <!-- CPU Info -->
+                    <div class="mb-10 p-6 bg-primary/10 border border-primary/30 rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <label class="text-xl font-semibold">CPU Core</label>
+                                <p class="text-sm text-secondary mt-1">100% Dedicated Core</p>
+                            </div>
+                            <span class="text-2xl font-bold text-accent">₹50</span>
+                        </div>
+                    </div>
+
+                    <!-- Disk Slider -->
+                    <div class="mb-10">
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="text-xl font-semibold">Disk Storage</label>
+                            <span class="text-2xl font-bold text-accent" x-text="disk + ' GB'"></span>
+                        </div>
+                        <input type="range" min="5" max="500" x-model="disk" 
+                               class="w-full h-3 bg-void/50 rounded-lg appearance-none cursor-pointer slider-glow"
+                               style="accent-color: #00D9FF;">
+                        <div class="flex justify-between text-sm text-secondary mt-2">
+                            <span>5 GB</span>
+                            <span>500 GB</span>
+                        </div>
+                    </div>
+
+                    <!-- Minecraft Version Selector -->
+                    <div class="mb-10">
+                        <label class="text-xl font-semibold mb-4 block">Minecraft Version</label>
+                        <select x-model="version" class="w-full bg-void/50 border border-primary/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary">
+                            <option value="1.21.4">1.21.4 (Latest)</option>
+                            <option value="1.21.1">1.21.1</option>
+                            <option value="1.20.6">1.20.6</option>
+                            <option value="1.20.1">1.20.1</option>
+                            <option value="1.19.4">1.19.4</option>
+                            <option value="1.18.2">1.18.2</option>
+                            <option value="1.16.5">1.16.5</option>
+                            <option value="1.12.2">1.12.2</option>
+                            <option value="1.8.8">1.8.8</option>
+                            <option value="paper">Paper (Optimized)</option>
+                            <option value="purpur">Purpur (Enhanced)</option>
+                            <option value="fabric">Fabric (Modded)</option>
+                            <option value="forge">Forge (Modded)</option>
+                            <option value="quilt">Quilt (Modded)</option>
+                        </select>
+                        <p class="text-sm text-secondary mt-2" x-show="ram < 4 && (version === 'forge' || version === 'fabric')">
+                            ⚠️ Modded servers recommended with 4GB+ RAM
+                        </p>
+                    </div>
+
+                    <!-- Price Breakdown -->
+                    <div class="bg-void/50 rounded-xl p-6 mb-8">
+                        <div class="flex justify-between mb-3 text-secondary">
+                            <span>RAM (<span x-text="ram"></span> GB × ₹25)</span>
+                            <span x-text="'₹' + (ram * 25)"></span>
+                        </div>
+                        <div class="flex justify-between mb-3 text-secondary">
+                            <span>CPU (100% Core)</span>
+                            <span>₹50</span>
+                        </div>
+                        <div class="flex justify-between mb-4 text-secondary">
+                            <span>Disk (<span x-text="disk"></span> GB × ₹1)</span>
+                            <span x-text="'₹' + disk"></span>
+                        </div>
+                        <div class="border-t border-primary/30 pt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold">Total</span>
+                            <span class="text-4xl font-black gradient-text" x-text="'₹' + total + '/mo'"></span>
+                        </div>
+                    </div>
+
+                    <!-- Deploy Button -->
+                    <button @click="openCheckout" class="w-full py-5 bg-gradient-to-r from-primary to-accent text-white rounded-xl font-bold text-xl glow-button pulse-glow">
+                        🚀 Deploy Now
+                    </button>
+                    <p class="text-center text-sm text-secondary mt-4">
+                        ✓ 30-Day Money-Back Guarantee • ✓ No Setup Fees • ✓ Cancel Anytime
+                    </p>
+                </div>
+            </div>
+
+            <!-- Checkout Modal -->
+            <div x-show="showCheckout" x-cloak class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6" @click.self="showCheckout = false">
+                <div class="bg-void border border-primary/30 rounded-2xl p-8 max-w-md w-full" @click.stop>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h3 class="text-3xl font-bold mb-2">Almost There!</h3>
+                        <p class="text-secondary">Your server configuration:</p>
+                    </div>
+                    <div class="bg-primary/10 rounded-xl p-6 mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-secondary">RAM:</span>
+                            <span class="font-semibold" x-text="ram + ' GB'"></span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-secondary">CPU:</span>
+                            <span class="font-semibold">100% Core</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-secondary">Disk:</span>
+                            <span class="font-semibold" x-text="disk + ' GB'"></span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-secondary">Version:</span>
+                            <span class="font-semibold" x-text="version"></span>
+                        </div>
+                        <div class="border-t border-primary/30 mt-4 pt-4 flex justify-between">
+                            <span class="text-xl font-bold">Total:</span>
+                            <span class="text-2xl font-bold text-accent" x-text="'₹' + total + '/mo'"></span>
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-primary hover:bg-primary/80 rounded-lg font-bold text-lg mb-3 transition">
+                        Proceed to Payment
+                    </button>
+                    <button @click="showCheckout = false" class="w-full py-4 bg-transparent border border-primary/30 hover:bg-primary/10 rounded-lg font-semibold transition">
+                        Modify Configuration
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 px-6" x-data="testimonialCarousel()">
+            <div class="container mx-auto max-w-5xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        What <span class="gradient-text">Players</span> Say
+                    </h2>
+                    <p class="text-xl text-secondary">Join thousands of satisfied server owners</p>
+                </div>
+                
+                <div class="relative">
+                    <div class="overflow-hidden">
+                        <div class="flex transition-transform duration-500 ease-in-out" :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
+                            <template x-for="(testimonial, index) in testimonials" :key="index">
+                                <div class="w-full flex-shrink-0 px-4">
+                                    <div class="bg-gradient-to-br from-primary/10 to-accent/5 border border-primary/30 rounded-2xl p-8 md:p-12">
+                                        <div class="flex items-center mb-6">
+                                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-2xl font-bold mr-4" x-text="testimonial.avatar"></div>
+                                            <div>
+                                                <h4 class="text-xl font-bold" x-text="testimonial.name"></h4>
+                                                <p class="text-secondary" x-text="testimonial.handle"></p>
+                                            </div>
+                                        </div>
+                                        <div class="flex mb-4">
+                                            <template x-for="i in 5">
+                                                <span class="text-2xl text-accent">⭐</span>
+                                            </template>
+                                        </div>
+                                        <p class="text-lg text-secondary leading-relaxed" x-text="testimonial.text"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Dots -->
+                    <div class="flex justify-center mt-8 gap-3">
+                        <template x-for="(testimonial, index) in testimonials" :key="index">
+                            <button @click="currentSlide = index" 
+                                    class="w-3 h-3 rounded-full transition-all"
+                                    :class="currentSlide === index ? 'bg-primary w-8' : 'bg-primary/30'">
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 px-6 border-t border-primary/20">
+            <div class="container mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                                <span class="text-2xl font-bold">N</span>
+                            </div>
+                            <span class="text-xl font-bold gradient-text">Notxie Node</span>
+                        </div>
+                        <p class="text-secondary text-sm">Premium Minecraft hosting with AI-powered support.</p>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-4">Product</h5>
+                        <ul class="space-y-2 text-secondary text-sm">
+                            <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                            <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                            <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                            <li><a href="#" class="hover:text-white transition">API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-4">Support</h5>
+                        <ul class="space-y-2 text-secondary text-sm">
+                            <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white transition">Discord</a></li>
+                            <li><a href="#" class="hover:text-white transition">Status</a></li>
+                            <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-4">Legal</h5>
+                        <ul class="space-y-2 text-secondary text-sm">
+                            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition">Refund Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-primary/20 pt-8 text-center text-secondary text-sm">
+                    <p>&copy; 2025 Notxie Node. All rights reserved. Made with ❤️ for the Minecraft community.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div x-data="aiChatbot()" class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Panel -->
+        <div x-show="isOpen" x-cloak 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 transform translate-y-4"
+             x-transition:enter-end="opacity-100 transform translate-y-0"
+             class="mb-4 w-96 max-w-[calc(100vw-3rem)] bg-void border-2 border-primary/40 rounded-2xl shadow-2xl overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-primary to-accent p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">Notxie AI™</h3>
+                        <p class="text-xs text-white/80">Always here to help</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button @click="soundEnabled = !soundEnabled" class="w-8 h-8 bg-white/20 rounded-lg hover:bg-white/30 transition flex items-center justify-center">
+                        <span x-text="soundEnabled ? '🔊' : '🔇'"></span>
+                    </button>
+                    <button @click="isOpen = false" class="w-8 h-8 bg-white/20 rounded-lg hover:bg-white/30 transition flex items-center justify-center">
+                        <span>✕</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Messages -->
+            <div class="h-96 overflow-y-auto p-4 space-y-4 bg-void/50">
+                <template x-for="(message, index) in messages" :key="index">
+                    <div class="chat-message" :class="message.type === 'user' ? 'text-right' : 'text-left'">
+                        <div class="inline-block max-w-[80%] p-3 rounded-lg" 
+                             :class="message.type === 'user' ? 'bg-primary text-white' : 'bg-primary/20 text-white'">
+                            <p class="text-sm" x-html="message.text"></p>
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Typing Indicator -->
+                <div x-show="isTyping" class="text-left chat-message">
+                    <div class="inline-block bg-primary/20 p-3 rounded-lg">
+                        <div class="typing-indicator flex gap-1">
+                            <span class="w-2 h-2 bg-accent rounded-full"></span>
+                            <span class="w-2 h-2 bg-accent rounded-full"></span>
+                            <span class="w-2 h-2 bg-accent rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input -->
+            <div class="p-4 border-t border-primary/20">
+                <form @submit.prevent="sendMessage" class="flex gap-2">
+                    <input x-model="userInput" type="text" placeholder="Ask me anything..." 
+                           class="flex-1 bg-void/50 border border-primary/30 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-primary">
+                    <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary/80 rounded-lg font-semibold transition">
+                        Send
+                    </button>
+                </form>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button @click="quickQuestion('How to connect?')" class="text-xs px-3 py-1 bg-primary/20 hover:bg-primary/30 rounded-full transition">
+                        How to connect?
+                    </button>
+                    <button @click="quickQuestion('Upgrade RAM?')" class="text-xs px-3 py-1 bg-primary/20 hover:bg-primary/30 rounded-full transition">
+                        Upgrade RAM?
+                    </button>
+                    <button @click="quickQuestion('Refund policy?')" class="text-xs px-3 py-1 bg-primary/20 hover:bg-primary/30 rounded-full transition">
+                        Refund?
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Button -->
+        <button @click="isOpen = !isOpen" 
+                class="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-full shadow-2xl flex items-center justify-center text-3xl pulse-glow hover:scale-110 transition-transform">
+            <span x-show="!isOpen">💬</span>
+            <span x-show="isOpen">✕</span>
+        </button>
+    </div>
+
+    <script>
+        // Particle Canvas Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        const particles = [];
+        const particleCount = 100;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? 'rgba(108, 92, 231, 0.5)' : 'rgba(0, 217, 255, 0.5)';
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        ctx.strokeStyle = `rgba(108, 92, 231, ${0.2 - distance / 750})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        // Alpine.js Components
+        function pricingCalculator() {
+            return {
+                ram: 4,
+                disk: 50,
+                version: '1.21.4',
+                showCheckout: false,
+                get total() {
+                    return (this.ram * 25) + 50 + this.disk;
+                },
+                openCheckout() {
+                    this.showCheckout = true;
+                }
+            }
+        }
+        
+        function testimonialCarousel() {
+            return {
+                currentSlide: 0,
+                testimonials: [
+                    {
+                        name: 'PixelPanda',
+                        handle: '@PixelPanda',
+                        avatar: '🐼',
+                        text: 'Best ₹25/GB hosting in India! My 16GB server runs at 60 TPS with 80+ mods. The AI optimizer is a game-changer!'
+                    },
+                    {
+                        name: 'NetherNinja',
+                        handle: '@NetherNinja',
+                        avatar: '🥷',
+                        text: 'AI chat fixed my world corruption in 2 minutes. Insane support! Never going back to my old host.'
+                    },
+                    {
+                        name: 'CraftMaster',
+                        handle: '@CraftMaster',
+                        avatar: '⚔️',
+                        text: 'Switched from a ₹50/GB host. Same performance, half the price. The 1-click modpack installer is brilliant!'
+                    },
+                    {
+                        name: 'RedstoneQueen',
+                        handle: '@RedstoneQueen',
+                        avatar: '👑',
+                        text: 'DDoS protection actually works! Got attacked during a stream and server didn\'t even lag. Impressed!'
+                    }
+                ],
+                init() {
+                    setInterval(() => {
+                        this.currentSlide = (this.currentSlide + 1) % this.testimonials.length;
+                    }, 5000);
+                }
+            }
+        }
+        
+        function aiChatbot() {
+            return {
+                isOpen: false,
+                isTyping: false,
+                soundEnabled: true,
+                userInput: '',
+                messages: [
+                    {
+                        type: 'bot',
+                        text: '👋 Hi! I\'m <strong>Notxie AI</strong>. Ask me about hosting, upgrades, or technical support!'
+                    }
+                ],
+                sendMessage() {
+                    if (!this.userInput.trim()) return;
+                    
+                    this.messages.push({
+                        type: 'user',
+                        text: this.userInput
+                    });
+                    
+                    const question = this.userInput.toLowerCase();
+                    this.userInput = '';
+                    
+                    this.isTyping = true;
+                    
+                    setTimeout(() => {
+                        this.isTyping = false;
+                        this.messages.push({
+                            type: 'bot',
+                            text: this.getResponse(question)
+                        });
+                        
+                        setTimeout(() => {
+                            const messagesContainer = document.querySelector('.h-96.overflow-y-auto');
+                            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        }, 100);
+                    }, 1500);
+                },
+                quickQuestion(question) {
+                    this.userInput = question;
+                    this.sendMessage();
+                },
+                getResponse(question) {
+                    if (question.includes('connect') || question.includes('ip') || question.includes('join')) {
+                        return '🎮 <strong>How to Connect:</strong><br>1. Copy your server IP from the panel<br>2. Open Minecraft → Multiplayer → Add Server<br>3. Paste IP and port (e.g., yours.notxienode.in:25565)<br>4. Join and play! 🚀';
+                    }
+                    
+                    if (question.includes('upgrade') || question.includes('ram') || question.includes('more')) {
+                        return '⚡ <strong>Upgrade RAM:</strong><br>1. Go to the <a href="#pricing" class="text-accent underline">pricing calculator</a><br>2. Adjust the RAM slider<br>3. Click "Deploy Now"<br>Your server will upgrade in <strong>10 seconds</strong> with zero downtime!';
+                    }
+                    
+                    if (question.includes('refund') || question.includes('money back') || question.includes('cancel')) {
+                        return '💰 <strong>Refund Policy:</strong><br>We offer a <strong>30-day money-back guarantee</strong>, no questions asked! Just contact support and we\'ll process your refund within 24 hours.';
+                    }
+                    
+                    if (question.includes('ddos') || question.includes('attack') || question.includes('protection')) {
+                        return '🛡️ <strong>DDoS Protection:</strong><br>All servers include <strong>480 Gbps</strong> always-on DDoS mitigation. Your server stays online even during massive attacks!';
+                    }
+                    
+                    if (question.includes('mod') || question.includes('plugin') || question.includes('install')) {
+                        return '📦 <strong>Installing Mods/Plugins:</strong><br>1. Use our 1-click modpack installer (CurseForge/Modrinth)<br>2. Or upload via FTP/Web Panel<br>3. Restart server<br>Done! Our AI optimizer will auto-tune performance.';
+                    }
+                    
+                    if (question.includes('version') || question.includes('1.21') || question.includes('1.20')) {
+                        return '🎯 <strong>Minecraft Versions:</strong><br>We support ALL versions from 1.8.8 to 1.21.4, plus Paper, Purpur, Fabric, Forge, and Quilt! Choose your version in the calculator.';
+                    }
+                    
+                    if (question.includes('price') || question.includes('cost') || question.includes('cheap')) {
+                        return '💵 <strong>Pricing:</strong><br>• RAM: ₹25/GB<br>• CPU: ₹50 (100% dedicated core)<br>• Disk: ₹1/GB<br>Example: 4GB RAM + 50GB disk = <strong>₹175/month</strong><br>Try our <a href="#pricing" class="text-accent underline">calculator</a>!';
+                    }
+                    
+                    if (question.includes('support') || question.includes('help') || question.includes('contact')) {
+                        return '💬 <strong>Support:</strong><br>• AI Chat (me!) - 24/7 instant<br>• Discord - Join our community<br>• Tickets - Response in <15 min<br>• Email - support@notxienode.in';
+                    }
+                    
+                    return '🤔 I\'m not sure about that, but I can help with:<br>• Server connection<br>• RAM upgrades<br>• Refund policy<br>• DDoS protection<br>• Mod installation<br>• Pricing<br><br>Try asking one of these!';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
